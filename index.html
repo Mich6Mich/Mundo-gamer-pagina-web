@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Gamer  | Gaming &amp; Electrodomésticos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías modernas estilo tech/gamer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Orbitron"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pitch: '#05070D',
+            carbon: '#0B101D',
+            panel: '#10182B',
+            electric: '#2563EB',
+            cyberblue: '#38BDF8',
+            crimson: '#EF4444',
+            crimsondeep: '#B91C1C',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #05070D;
+      color: #F8FAFC;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #05070D;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .font-gamer {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Fondo tech sutil con grilla */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 68, 68, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Tarjeta de producto con brillo azul y rojo */
+    .product-card {
+      background: linear-gradient(180deg, rgba(16, 24, 43, 0.9) 0%, rgba(9, 13, 24, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 20px 42px -14px rgba(37, 99, 235, 0.35), 0 0 22px -6px rgba(239, 68, 68, 0.25);
+    }
+
+    /* Botones sociales con relieve y brillo */
+    .social-pill {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .social-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar personalizado azul/rojo sobre negro */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #2563EB, #EF4444);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col cyber-grid selection:bg-red-600 selection:text-white">
+
+  <!-- Barra superior de anuncio -->
+  <div class="w-full bg-gradient-to-r from-blue-900 via-red-700 to-blue-900 text-white text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase py-2 px-4 text-center border-b border-blue-400/25">
+    ⚡ Mundo Gamer · Equipamiento Gamer &amp; Electrodomésticos · Pedidos por WhatsApp
+  </div>
+
+  <!-- Header Sticky -->
+  <header class="sticky top-0 z-40 bg-[#05070D]/90 backdrop-blur-xl border-b border-blue-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Marca -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-700 to-red-600 flex items-center justify-center shadow-lg shadow-blue-600/30 border border-white/15">
+          <span class="font-gamer font-black text-white text-sm tracking-tighter">242</span>
+        </div>
+        <div>
+          <span class="font-gamer text-lg sm:text-xl font-extrabold tracking-wider text-white block leading-none">
+            MUNDO <span class="text-red-500">GAMER</span> <span class="text-blue-400"></span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400">Gaming &amp; Electro</span>
+        </div>
+      </a>
+
+      <!-- Navegación rápida desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
+        <a href="#catalogo" class="hover:text-blue-400 transition">Catálogo</a>
+        <a href="#redes" class="hover:text-red-400 transition">Redes &amp; Contacto</a>
+      </nav>
+
+      <!-- Botones de Redes Sociales en Header -->
+      <div class="flex items-center gap-2">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/mundo_gamer242?jplx=MTJjOXY1a2MxdTNldQ%3D%3D" target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram Mundo Gamer 242"
+           class="social-pill p-2.5 rounded-xl bg-carbon border border-blue-500/30 text-slate-200 hover:text-white hover:border-red-500 hover:bg-gradient-to-tr hover:from-blue-600/30 hover:to-red-600/30"
+           title="Instagram @mundo_gamer242">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@mundogamer080?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"
+           aria-label="TikTok Mundo Gamer 242"
+           class="social-pill p-2.5 rounded-xl bg-carbon border border-red-500/35 text-slate-200 hover:text-white hover:border-blue-400 hover:bg-red-600/25"
+           title="TikTok @mundo_gamer242">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5491158359193?text=Hola%20Mundo%20Gamer%20242!%20%F0%9F%8E%AE%20Quiero%20hacer%20una%20consulta%20por%20un%20producto." target="_blank" rel="noopener noreferrer"
+           class="social-pill inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-500 hover:to-red-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-900/40 border border-white/15">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988l-1.39 5.078 5.197-1.363c1.459.797 3.105 1.217 4.834 1.217 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.969-9.969-9.969zm5.821 14.184c-.244.688-1.414 1.314-1.946 1.398-.526.082-1.191.117-1.926-.117-.444-.141-1.015-.33-1.745-.646-3.071-1.326-5.076-4.42-5.23-4.625-.154-.205-1.253-1.666-1.253-3.178 0-1.512.792-2.256 1.073-2.564.281-.308.614-.385.819-.385.205 0 .41.002.59.011.189.009.442-.072.692.527.256.615.871 2.128.948 2.282.077.154.128.333.026.538-.102.205-.154.333-.308.513-.154.179-.324.401-.462.538-.154.154-.314.321-.135.629.179.308.796 1.313 1.709 2.127 1.174 1.047 2.164 1.372 2.472 1.526.308.154.487.128.667-.077.179-.205.769-.897.974-1.205.205-.308.41-.256.692-.154.282.102 1.794.846 2.102 1 .308.154.513.231.59.359.077.128.077.743-.167 1.431z"/>
+          </svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL -->
+  <section class="relative overflow-hidden border-b border-blue-500/20">
+    <!-- Halos luminosos azul y rojo -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-[440px] h-[440px] rounded-full bg-blue-600/25 blur-[130px]"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-[440px] h-[440px] rounded-full bg-red-600/25 blur-[130px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-panel/90 border border-blue-500/35 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+          <span>Setup Gamer &amp; Hogar Inteligente</span>
+        </div>
+
+        <h1 class="font-gamer text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+          POTENCIÁ TU SETUP Y TU HOGAR EN
+          <span class="bg-gradient-to-r from-blue-400 via-white to-red-500 bg-clip-text text-transparent">
+            MUNDO GAMER 
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Explorá nuestro catálogo de <strong class="text-blue-400">productos gamer</strong> y <strong class="text-red-400">electrodomésticos</strong> con precios claros y descripción detallada. Elegí el que te guste y pedilo en un clic por WhatsApp.
+        </p>
+
+        <!-- Botones principales a las 3 redes + Ver catálogo -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
+          <a href="#catalogo"
+             class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-blue-900/50 border border-blue-400/30 transition">
+            Ver Catálogo ↓
+          </a>
+
+          <a href="https://wa.me/5491158359193?text=Hola%20Mundo%20Gamer%20242!%20%F0%9F%8E%AE%20Vengo%20de%20la%20web%20y%20quiero%20consultar%20por%20un%20producto." target="_blank" rel="noopener noreferrer"
+             class="social-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-red-950/60 border border-red-400/30">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988l-1.39 5.078 5.197-1.363c1.459.797 3.105 1.217 4.834 1.217 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.969-9.969-9.969zm5.821 14.184c-.244.688-1.414 1.314-1.946 1.398-.526.082-1.191.117-1.926-.117-.444-.141-1.015-.33-1.745-.646-3.071-1.326-5.076-4.42-5.23-4.625-.154-.205-1.253-1.666-1.253-3.178 0-1.512.792-2.256 1.073-2.564.281-.308.614-.385.819-.385.205 0 .41.002.59.011.189.009.442-.072.692.527.256.615.871 2.128.948 2.282.077.154.128.333.026.538-.102.205-.154.333-.308.513-.154.179-.324.401-.462.538-.154.154-.314.321-.135.629.179.308.796 1.313 1.709 2.127 1.174 1.047 2.164 1.372 2.472 1.526.308.154.487.128.667-.077.179-.205.769-.897.974-1.205.205-.308.41-.256.692-.154.282.102 1.794.846 2.102 1 .308.154.513.231.59.359.077.128.077.743-.167 1.431z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <a href="https://www.instagram.com/mundo_gamer242?jplx=MTJjOXY1a2MxdTNldQ%3D%3D" target="_blank" rel="noopener noreferrer"
+             class="social-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-panel hover:bg-blue-950/60 text-white text-xs sm:text-sm font-bold uppercase tracking-wider border border-blue-500/40">
+            <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@mundogamer080?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"
+             class="social-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-panel hover:bg-red-950/60 text-white text-xs sm:text-sm font-bold uppercase tracking-wider border border-red-500/40">
+            <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS (GAMER & ELECTRODOMÉSTICOS) -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 flex-1 w-full">
+    <!-- Cabecera + Filtros + Buscador -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-red-400 mb-1.5">Stock Disponible</p>
+        <h2 class="font-gamer text-3xl sm:text-4xl font-extrabold text-white">
+          Catálogo <span class="text-blue-400">Gamer</span> &amp; <span class="text-red-500">Electro</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <!-- Buscador -->
+        <div class="relative">
+          <input id="search-input" type="text" placeholder="Buscar auricular, teclado, cafetera..."
+                 class="w-full sm:w-64 rounded-xl bg-carbon border border-blue-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500" />
+          <svg class="w-4 h-4 text-blue-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-category="all"
+                  class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-red-600 text-white border border-white/15 cursor-pointer">
+            Todos
+          </button>
+          <button type="button" data-category="gamer"
+                  class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-carbon text-blue-300 border border-blue-500/30 hover:border-blue-400 cursor-pointer">
+            🎮 Gamer
+          </button>
+          <button type="button" data-category="electro"
+                  class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-carbon text-red-300 border border-red-500/30 hover:border-red-400 cursor-pointer">
+            ⚡ Electrodomésticos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grilla de productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Renderizado por JS -->
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE REDES SOCIALES Y ATENCIÓN DIRECTA -->
+  <section id="redes" class="border-t border-blue-500/20 bg-gradient-to-b from-carbon to-pitch py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <h2 class="font-gamer text-2xl sm:text-3xl font-extrabold text-white">
+        SEGUINOS Y CONSULTÁ EN <span class="text-blue-400">MUNDO GAMER </span>
+      </h2>
+      <p class="text-sm text-slate-300 max-w-xl mx-auto">
+        Mirá videos de ingresos nuevos, unboxings y promos semanales en nuestras redes, o escribinos directo por WhatsApp.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <!-- Card WhatsApp -->
+        <a href="https://wa.me/5491158359193?text=Hola%20Mundo%20Gamer%20242!%20%F0%9F%8E%AE%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer"
+           class="social-pill rounded-2xl p-5 bg-gradient-to-br from-blue-950/80 to-red-950/60 border border-red-500/40 flex flex-col items-center gap-2">
+          <span class="font-gamer text-sm font-bold text-white">WHATSAPP</span>
+          <span class="text-xs text-slate-300">11 5835-9193</span>
+          <span class="mt-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-600 text-white">Escribir ahora →</span>
+        </a>
+
+        <!-- Card Instagram -->
+        <a href="https://www.instagram.com/mundo_gamer242?jplx=MTJjOXY1a2MxdTNldQ%3D%3D" target="_blank" rel="noopener noreferrer"
+           class="social-pill rounded-2xl p-5 bg-panel border border-blue-500/35 flex flex-col items-center gap-2">
+          <span class="font-gamer text-sm font-bold text-blue-400">INSTAGRAM</span>
+          <span class="text-xs text-slate-300">@mundo_gamer242</span>
+          <span class="mt-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-600 text-white">Seguir perfil →</span>
+        </a>
+
+        <!-- Card TikTok -->
+        <a href="https://www.tiktok.com/@mundogamer080?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"
+           class="social-pill rounded-2xl p-5 bg-panel border border-red-500/35 flex flex-col items-center gap-2">
+          <span class="font-gamer text-sm font-bold text-red-400">TIKTOK</span>
+          <span class="text-xs text-slate-300">@mundo_gamer242</span>
+          <span class="mt-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-600 text-white">Ver videos →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#030408] py-8 text-center text-xs text-slate-400">
+    <p class="font-gamer text-sm font-bold text-white tracking-wider mb-1">
+      MUNDO <span class="text-red-500">GAMER</span> <span class="text-blue-400"></span>
+    </p>
+    <p>Pagina web creada por Michelle Digital Studio </p>
+  </footer>
+
+  <!-- MODAL DETALLE DE PRODUCTO + CONFIRMACIÓN RÁPIDA A WHATSAPP -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-carbon border border-blue-500/40 shadow-2xl overflow-hidden">
+      <button type="button" id="close-modal-btn"
+              class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-pitch/85 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center transition cursor-pointer"
+              aria-label="Cerrar">
+        ✕
+      </button>
+
+      <div class="aspect-[16/10] w-full bg-pitch overflow-hidden">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="modal-badge" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"></span>
+          <span id="modal-price" class="font-gamer text-2xl font-extrabold text-white"></span>
+        </div>
+
+        <h3 id="modal-title" class="font-gamer text-xl font-bold text-white"></h3>
+        <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+        <div class="rounded-2xl bg-pitch/90 border border-blue-500/20 p-3.5">
+          <p class="text-[10px] uppercase tracking-widest text-blue-400 font-bold mb-1">Mensaje listo para WhatsApp</p>
+          <p id="modal-wa-preview" class="text-xs text-slate-200"></p>
+        </div>
+
+        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-red-600 hover:from-blue-500 hover:to-red-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg border border-white/20 transition">
+          <span>Elegir y Pedir por WhatsApp →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA DEL CATÁLOGO Y REDIRECCIÓN A WHATSAPP -->
+  <script>
+    const WHATSAPP_NUMBER = '5491158359193';
+
+    // Catálogo editable de productos Gamer y Electrodomésticos
+    const PRODUCTS = [
+      {
+        id: 'gm-1',
+        name: 'Silla Gamer Belita',
+        category: 'gamer',
+        price: '$190.000',
+        desc: 'Silla gamer belita reclinable con masajeador lumbar color rojo.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_723841-MLA98530578980_112025-O.webp'
+      },
+      {
+        id: 'gm-2',
+        name: 'Silla Gamer Belita',
+        category: 'gamer',
+        price: '$190.000',
+        desc: 'Silla gamer belita reclinable con masajeador lumbar color gris.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_693674-MLA99005168883_112025-O.webp'
+      },
+      {
+        id: 'gm-3',
+        name: 'Silla Gamer Belita',
+        category: 'gamer',
+        price: '$190.000',
+        desc: 'Silla gamer belita reclinable con masajeador lumbar color azul.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_752134-MLA99005168565_112025-O.webp'
+      },
+      {
+        id: 'gm-4',
+        name: 'Escritorio Gamer Belita',
+        category: 'gamer',
+        price: '$140.000',
+        desc: 'Escritorio gamer belita con luz RGB y control remoto.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_976734-MLA100984705992_122025-O.webp'
+      },
+      {
+        id: 'gm-5',
+        name: 'Escritorio Gamer Belita',
+        category: 'gamer',
+        price: '$120.000',
+        desc: 'Escritorio gamer belita sin luz.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_976734-MLA100984705992_122025-O.webp'
+      },
+      {
+        id: 'gm-6',
+        name: 'Joystick Play 4',
+        category: 'gamer',
+        price: '$30.000',
+        desc: 'Joystick Play 4 edición inter miami.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_616166-MLA100092034616_122025-O.webp'
+      },
+      {
+        id: 'gm-7',
+        name: 'Joystick Play 4',
+        category: 'gamer',
+        price: '$30.000',
+        desc: 'Joystick Play 4 edición inter miami.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_766864-MLA117102205415_092026-F.jpg'
+      },
+      {
+        id: 'gm-8',
+        name: 'Joystick Play 4',
+        category: 'gamer',
+        price: '$30.000',
+        desc: 'Joystick play 4 edición campeón del mundo.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_978364-MLA115187482172_082026-O.webp'
+      },
+      {
+        id: 'gm-9',
+        name: 'Joystick Play 4',
+        category: 'gamer',
+        price: '$30.000',
+        desc: 'Joystick play 4 edición campeón del mundo.',
+        image: 'https://http2.mlstatic.com/D_NQ_NP_863540-MLA112729720774_062026-O.webp'
+      },
+       {
+        id: 'el-1',
+        name: 'Licuadora Belita',
+        category: 'electro',
+        price: '$60.000',
+        desc: 'Licuadora de acero - jarra de vidrio- 5 velocidades- motor 500W- cuchillas acero inoxidable- capacidad 1.5L.',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH8WUVhRzPh2Ezq40NX8WVeDxmXuHuU_e1pe3saA5J2HrXzKlfOJrpKus&s=10'
+      },
+      {
+        id: 'el-2',
+        name: 'Licuadora Belita',
+        category: 'electro',
+        price: '$52.000',
+        desc: 'Licuadora de plastico- 3 velocidades- motor 400W- cuchillas acero inoxidable- capacidad 1.75L.',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuvPkg-W6RF1ZU6fm4VWQbFfDBcnA0rptFhpun7KfUzyMrzoHBnYXIWPm-&s=10'
+      }
+    ];
+
+    let activeCategory = 'all';
+    let searchTerm = '';
+
+    // Construye el enlace de WhatsApp con el producto elegido y su precio
+    function buildWhatsAppLink(product) {
+      const text = `Hola Mundo Gamer ! 👋 Elegí este producto de la web:\n• Producto: ${product.name}\n• Precio: ${product.price}\n¿Tienen stock disponible?`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchesSearch = !searchTerm ||
+          p.name.toLowerCase().includes(searchTerm) ||
+          p.desc.toLowerCase().includes(searchTerm);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 rounded-3xl bg-carbon border border-blue-500/20">
+            <p class="text-slate-300 text-sm">No encontramos productos con esa búsqueda.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const isGamer = product.category === 'gamer';
+        const badgeClass = isGamer
+          ? 'bg-blue-600/90 text-white border-blue-300/40'
+          : 'bg-red-600/90 text-white border-red-300/40';
+        const badgeText = isGamer ? '🎮 Gamer' : '⚡ Electro';
+        const waHref = buildWhatsAppLink(product);
+
+        return `
+          <article class="product-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/3] w-full bg-pitch overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+                <img src="${product.image}"
+                     alt="${product.name}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x450/0B101D/38BDF8?text=Mundo+Gamer+242';"
+                     class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border backdrop-blur-md ${badgeClass}">
+                  ${badgeText}
+                </span>
+              </div>
+
+              <div class="p-5 space-y-2">
+                <h3 class="font-gamer text-base font-bold text-white leading-snug cursor-pointer hover:text-blue-400 transition"
+                    onclick="openProductModal('${product.id}')">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  ${product.desc}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 space-y-3">
+              <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Precio</span>
+                <span class="font-gamer text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-red-400">
+                  ${product.price}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2">
+                <button type="button" onclick="openProductModal('${product.id}')"
+                        class="col-span-2 py-2.5 px-2 rounded-xl bg-pitch hover:bg-blue-950 text-blue-300 border border-blue-500/35 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer">
+                  Detalle
+                </button>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                   class="col-span-3 py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-500 hover:to-red-500 text-white text-[11px] font-bold uppercase tracking-wider text-center shadow-md border border-white/15 transition">
+                  Elegir · WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Modal de detalle del producto
+    const modal = document.getElementById('product-modal');
+
+    function openProductModal(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+
+      const isGamer = product.category === 'gamer';
+      const badge = document.getElementById('modal-badge');
+      badge.textContent = isGamer ? '🎮 Producto Gamer' : '⚡ Electrodoméstico';
+      badge.className = `px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+        isGamer ? 'bg-blue-600 text-white' : 'bg-red-600 text-white'
+      }`;
+
+      document.getElementById('modal-img').src = product.image;
+      document.getElementById('modal-img').alt = product.name;
+      document.getElementById('modal-price').textContent = product.price;
+      document.getElementById('modal-title').textContent = product.name;
+      document.getElementById('modal-desc').textContent = product.desc;
+
+      const previewMsg = `Hola Mundo Gamer 242! 👋 Elegí este producto de la web: ${product.name} (${product.price}). ¿Tienen stock disponible?`;
+      document.getElementById('modal-wa-preview').textContent = previewMsg;
+      document.getElementById('modal-wa-btn').href = buildWhatsAppLink(product);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProductModal();
+    });
+
+    // Filtros y búsqueda
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          const active = b.dataset.category === activeCategory;
+          b.className = `cat-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border cursor-pointer ${
+            active
+              ? 'bg-gradient-to-r from-blue-600 to-red-600 text-white border-white/20'
+              : 'bg-carbon text-slate-300 border-blue-500/25 hover:border-red-400'
+          }`;
+        });
+        renderProducts();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    // Inicializar
+    window.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+</body>
+</html>
